@@ -1,0 +1,3 @@
+function e(e){let t=String(e);return typeof e==`string`&&/^[=+\-@\t\r]/.test(t)&&!/^-?\d+(\.\d+)?$/.test(t)&&(t=`'${t}`),/[",\n\r;]/.test(t)?`"${t.replace(/"/g,`""`)}"`:t}function t(t,n,r,i){let a=e=>e?n.find(t=>t.id===e)?.displayName??`?`:i.joint,o=[i.headers.map(e).join(`,`)];for(let n of[...t].sort((e,t)=>e.date.localeCompare(t.date)||e.createdAt.localeCompare(t.createdAt))){let t=n.kind===`expense`?-n.amountCents:n.amountCents;o.push([n.date,i.kind(n.kind),i.category(n.category),n.description,(t/100).toFixed(2),r,a(n.memberId),n.kind===`settlement`?a(n.toMemberId):i.scope(n.scope),n.isPrivate?`1`:`0`].map(e).join(`,`))}return`﻿`+o.join(`\r
+`)+`\r
+`}export{t};
